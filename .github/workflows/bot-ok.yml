@@ -1,0 +1,26 @@
+name: Friendly PR Bot
+on:
+  pull_request:
+    types: [opened]
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `### 🚀 Thank you for your Pull Request!
+
+              Everything looks clean and ready for review. Keep up the great work! ✨
+
+              > **Quick checklist:**
+              > - [x] PR received and logged
+              > - [ ] Double-check if the \`README.md\` needs any updates`
+            })
